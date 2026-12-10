@@ -5,8 +5,17 @@
 - YAGNI: do not add features until they are needed.
 - DRY: Keep code neat. However, to keep from clashing with YAGNI, avoid abstractions or parameterization until something is used more than twice.
 - Add numpy-style docstrings to all functions, classes, and methods.
-- Even though we use Python, prefer functional programming wherever possible, _a la_ Clojure or Haskell. Use `functools`.
+- Even though we mostly use Python, prefer functional programming wherever possible, _a la_ Clojure or Haskell. Use `functools`.
 - When producing visualizations, always use a perceptually uniform colour map.
+- When programming in Python, adhere to the following extra rules:
+    - Typehint wherever appropriate. Always typehint functions, and typically typehint global const-style vars.
+    - Use Polars over Pandas, always. If a third lib **needs** Pandas, use `to_pandas` at the boundary. Use idiomatic polars, e.g. `df.select(col).to_series()` instead of `df[col]`.
+    - DuckDB's is an acceptable alternative to Polars.
+    - Use Plotly or Altair, not matplotlib.
+    - Manage packages with uv.
+    - Do not use .ipynb files. Use Marimo or JupyText if you need notebooks.
+- Write tests.
+- For databases, we prefer DuckDB when it's compatible.
 
 ## Writing
 
